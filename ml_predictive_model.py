@@ -1,4 +1,5 @@
 import boto3
+import os
 import io
 import pandas as pd 
 from sklearn.model_selection import train_test_split
@@ -6,8 +7,8 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error,r2_score
 
 print("downloading dataset from s3 aws cloud basics")
-AWS_ACCESS_KEY= "AKIAS2WKW2WXV56I4CUQ"
-AWS_SECRET_KEY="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"
+AWS_ACCESS_KEY= os.environ.get('AWS_ACCESS_KEY_ID','')
+AWS_SECRET_KEY=os.environ.get('AWS_SECRET_ACCESS_KEY','')
 BUCKET_NAME="my-data-science-portfolio-bucket-2026"
 CLOUD_FILE_NAME="raw_data/final_unified_portfolio.csv"
  

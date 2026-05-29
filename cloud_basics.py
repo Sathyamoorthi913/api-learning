@@ -5,12 +5,12 @@ from botocore.exceptions import NoCredentialsError
 # CONFIGURATION
 # ==========================================
 # Replace these strings with your actual AWS details
-AWS_ACCESS_KEY = "AKIAS2WKW2WXV56I4CUQ"
-AWS_SECRET_KEY = "gprNoXIRDgf/1NZDzJ+55ecfFuNlnjlqLEmepjqV"
-BUCKET_NAME = "my-data-science-portfolio-bucket-2026"  # Must match your S3 bucket name exactly
+AWS_ACCESS_KEY = os.environ.get('AWS_ACCESS_KEY_ID','')
+AWS_SECRET_KEY = os.environ.get('AWS_SECRET_ACCESS_KEY','')
+BUCKET_NAME = "my-data-science-portfolio-bucket-2026" 
 
-LOCAL_FILE_PATH = "unfied_assest5_pipeline.csv"        # The file we created earlier
-CLOUD_FILE_NAME = "raw_data/final_unified_portfolio.csv" # The target path inside the cloud bucket
+LOCAL_FILE_PATH = "unfied_assest5_pipeline.csv"        
+CLOUD_FILE_NAME = "raw_data/final_unified_portfolio.csv"
 
 
 # ==========================================
